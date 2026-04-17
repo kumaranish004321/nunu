@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sirf Tumhare Liye</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background-color: #fff0f3;
+            font-family: 'Poppins', sans-serif;
+            color: #4a4a4a;
+        }
+
+        /* Photo Gallery Section */
+        .photo-gallery {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .photo-card {
+            width: 120px;
+            height: 120px;
+            border: 5px solid white;
+            border-radius: 15px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            overflow: hidden;
+            transform: rotate(-5deg); /* Thoda stylish tilt */
+            transition: 0.3s;
+        }
+
+        .photo-card:nth-child(even) {
+            transform: rotate(5deg);
+        }
+
+        .photo-card:hover {
+            transform: scale(1.1) rotate(0deg);
+            z-index: 5;
+        }
+
+        .photo-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Main Container */
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 25px;
+            box-shadow: 0 15px 35px rgba(255, 75, 110, 0.2);
+            max-width: 450px;
+            text-align: center;
+            border: 2px solid #ffb3c1;
+        }
+
+        h1 { color: #d63384; font-size: 22px; }
+
+        .gif-container img {
+            width: 180px;
+            border-radius: 10px;
+        }
+
+        .buttons {
+            margin-top: 25px;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        button {
+            padding: 12px 30px;
+            font-size: 18px;
+            font-weight: bold;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        #yesBtn { background-color: #ff4d6d; color: white; }
+        #noBtn { background-color: #8a8a8a; color: white; position: relative; }
+
+        /* Success Box */
+        .success-message { display: none; }
+        .success-message h1 { font-size: 30px; color: #ff4d6d; }
+
+    </style>
+</head>
+<body>
+
+    <div class="photo-gallery">
+        <div class="photo-card">
+            <img src="https://via.placeholder.com/150" alt="Hamari Pehli Photo"> 
+            </div>
+        <div class="photo-card">
+            <img src="https://via.placeholder.com/150" alt="Best Memory">
+        </div>
+        <div class="photo-card">
+            <img src="https://via.placeholder.com/150" alt="Cute Moment">
+        </div>
+    </div>
+
+    <div class="container" id="mainContainer">
+        <div class="gif-container">
+            <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHpueGZ3bmZ4NjR3eXF6eXF6eXF6eXF6eXF6eXF6eXF6eXF6JmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZCZjdD1z/L4lvBzeYt8z5zTfXn9/giphy.gif" alt="proposal-gif">
+        </div>
+        
+        <h1>Tumne mere boring life ko itna rangeen bana diya hai... ❤️</h1>
+        <p>Kya hum is dosti ko hamesha ke liye ek naye naam mein badal sakte hain?</p>
+
+        <div class="buttons">
+            <button id="yesBtn" onclick="celebrate()">Haan! 🥰</button>
+            <button id="noBtn" onmouseover="moveButton()">Nahi 😜</button>
+        </div>
+    </div>
+
+    <div class="container success-message" id="successBox">
+        <h1>Yaaaay! ❤️🥂</h1>
+        <p>Aapne mujhe duniya ka sabse khush-naseeb insaan bana diya!</p>
+        <div style="font-size: 60px;">💍</div>
+    </div>
+
+    <script>
+        function moveButton() {
+            const noBtn = document.getElementById('noBtn');
+            const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+            const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+            
+            noBtn.style.position = 'fixed'; // Fixed use kiya taaki poori screen pe bhage
+            noBtn.style.left = x + 'px';
+            noBtn.style.top = y + 'px';
+        }
+
+        function celebrate() {
+            document.getElementById('mainContainer').style.display = 'none';
+            document.querySelector('.photo-gallery').style.display = 'none'; // Photos hide kar di for focus
+            document.getElementById('successBox').style.display = 'block';
+            document.body.style.backgroundColor = '#ffccd5';
+        }
+    </script>
+</body>
+</html>
